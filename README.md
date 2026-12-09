@@ -70,15 +70,15 @@ The element stiffness in global coordinates is assembled into the system stiffne
 ```
 
 ### 2.2 Moving In-Span Unit Load & Equivalent Nodal Loads
-When a vertical unit load ($P_X = 0, P_Y = -1$) is placed at distance $a$ from the element start node ($b = L - a$):
-1. **Local Force Decomposition:** $P_{x'} = -s, \quad P_{y'} = -c$
-2. **Fixed-End Actions ($\mathbf{f}^{FEA}_{loc}$):**
-   - Axial: $N_j^{FEA} = -P_{x'} \frac{b}{L}, \quad N_k^{FEA} = -P_{x'} \frac{a}{L}$
+When a vertical unit load ($`P_X = 0, P_Y = -1`$) is placed at distance $a$ from the element start node ($b = L - a$):
+1. **Local Force Decomposition:** $`P_{x'} = -s, \quad P_{y'} = -c`$
+2. **Fixed-End Actions ($`\mathbf{f}^{FEA}_{loc}`$):**
+   - Axial: $`N_j^{FEA} = -P_{x'} \frac{b}{L}, \quad N_k^{FEA} = -P_{x'} \frac{a}{L}`$
    - Transverse (Hermite cubic shear and moment):
-     - $V_j^{FEA} = -P_{y'} \frac{b^2(3a + b)}{L^3}, \quad M_j^{FEA} = -P_{y'} \frac{a b^2}{L^2}$
-     - $V_k^{FEA} = -P_{y'} \frac{a^2(a + 3b)}{L^3}, \quad M_k^{FEA} = +P_{y'} \frac{a^2 b}{L^2}$
-3. **Equivalent Global Nodal Forces:** $\mathbf{F}^{eq}_{glob} = -\mathbf{T}^T \mathbf{f}^{FEA}_{loc}$ (applied directly to the global load vector at nodes $j$ and $k$).
-4. **Global Displacement Solution:** $\mathbf{K}_{ff} \mathbf{U}_f = \mathbf{F}_f^{eq}$
+     - $`V_j^{FEA} = -P_{y'} \frac{b^2(3a + b)}{L^3}, \quad M_j^{FEA} = -P_{y'} \frac{a b^2}{L^2}`$
+     - $`V_k^{FEA} = -P_{y'} \frac{a^2(a + 3b)}{L^3}, \quad M_k^{FEA} = +P_{y'} \frac{a^2 b}{L^2}`$
+3. **Equivalent Global Nodal Forces:** $`\mathbf{F}^{eq}_{glob} = -\mathbf{T}^T \mathbf{f}^{FEA}_{loc}`$ (applied directly to the global load vector at nodes $j$ and $k$).
+4. **Global Displacement Solution:** $`\mathbf{K}_{ff} \mathbf{U}_f = \mathbf{F}_f^{eq}`$
 
 ```math
 \mathbf{U} = \begin{bmatrix} \mathbf{U}_f \\ \mathbf{0}_r \end{bmatrix}
@@ -92,9 +92,9 @@ For any cross-section located at distance $x \in [0, L]$ along the target elemen
 ```
 
 Considering the free-body segment $[0, x]$ with in-span load indicator $\mathcal{H}(x - a)$:
-- **Axial Force (Tension +):** $N(x) = -f'_{true, 1} - P_{x'} \cdot \mathcal{H}(x - a)$
-- **Shear Force (Left upward +):** $V(x) = f'_{true, 2} + P_{y'} \cdot \mathcal{H}(x - a)$
-- **Bending Moment (Sagging +):** $M(x) = f'_{true, 2} \cdot x - f'_{true, 3} + P_{y'} (x - a) \cdot \mathcal{H}(x - a)$
+- **Axial Force (Tension +):** $`N(x) = -f'_{true, 1} - P_{x'} \cdot \mathcal{H}(x - a)`$
+- **Shear Force (Left upward +):** $`V(x) = f'_{true, 2} + P_{y'} \cdot \mathcal{H}(x - a)`$
+- **Bending Moment (Sagging +):** $`M(x) = f'_{true, 2} \cdot x - f'_{true, 3} + P_{y'} (x - a) \cdot \mathcal{H}(x - a)`$
 
 As the moving unit load passes through the target section ($a \to x$), the shear influence ordinate undergoes an exact mathematical unit jump of $1.0$, which is faithfully captured and visualized by the engine.
 
