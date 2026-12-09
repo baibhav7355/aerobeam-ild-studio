@@ -3,3 +3,5 @@ scratch/
 .DS_Store
 Thumbs.db
 ~$*
+*.pptx
+generate_presentation.py
