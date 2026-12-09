@@ -1,13 +1,3 @@
----
-title: AeroBeam ILD Studio
-emoji: 🌉
-colorFrom: blue
-colorTo: indigo
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # AeroBeam / FrameILD Studio
 ### Enterprise Influence Line Diagram (ILD) Engine for Continuous Beams & 2D Rigid Frames
 
