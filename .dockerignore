@@ -1,0 +1,7 @@
+.git
+.gitignore
+*.pptx
+*.py
+*.log
+test_*.jl
+scratch/

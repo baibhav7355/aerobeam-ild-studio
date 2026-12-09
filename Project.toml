@@ -1,0 +1,4 @@
+[deps]
+Dash = "1b08a953-4be3-4667-9a23-3db579824955"
+DashBootstrapComponents = "1b08a953-4be3-4667-9a23-fa6d05876a1e"
+PlotlyBase = "a03496cd-edff-5a9b-9e67-9cda94a718b5"
