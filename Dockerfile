@@ -12,19 +12,22 @@ RUN useradd -m -u 1000 user
 USER user
 ENV HOME=/home/user \
     PATH=/home/user/.local/bin:$PATH \
-    PORT=8050
+    PORT=8050 \
+    JULIA_CPU_TARGET=generic \
+    JULIA_NUM_PRECOMPILE_TASKS=1
 
 WORKDIR /home/user/app
 
 # Copy dependency manifests first for Docker layer caching
 COPY --chown=user:user Project.toml Manifest.toml /home/user/app/
 
-# Instantiate and precompile Julia packages
-RUN julia --project=/home/user/app -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'
+# Instantiate, precompile, and warm-load all packages during build (so runtime never precompiles)
+RUN julia --project=/home/user/app -e 'using Pkg; Pkg.instantiate(); Pkg.precompile(); using Dash, DashBootstrapComponents, PlotlyBase, LinearAlgebra, Printf'
 
 # Copy application source files
 COPY --chown=user:user backend.jl plotting.jl app.jl /home/user/app/
 
 EXPOSE 8050
 
-CMD ["julia", "--project=/home/user/app", "app.jl"]
+# Cap heap hint below Render's 512MB free-tier RAM limit
+CMD ["julia", "--heap-size-hint=350M", "--project=/home/user/app", "app.jl"]
